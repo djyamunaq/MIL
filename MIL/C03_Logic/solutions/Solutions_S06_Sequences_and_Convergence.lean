@@ -28,7 +28,6 @@ theorem convergesTo_add {s t : ℕ → ℝ} {a b : ℝ}
   have ngeNt : n ≥ Nt := le_of_max_le_right hn
   calc
     |s n + t n - (a + b)| = |s n - a + (t n - b)| := by
-      congr
       ring
     _ ≤ |s n - a| + |t n - b| := (abs_add_le _ _)
     _ < ε / 2 + ε / 2 := (add_lt_add (hs n ngeNs) (ht n ngeNt))
@@ -129,4 +128,3 @@ theorem convergesTo_unique {s : ℕ → ℝ} {a b : ℝ}
     _ = |a - b| := by norm_num [ε]
 
   exact lt_irrefl _ this
-
